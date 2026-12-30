@@ -182,7 +182,6 @@ fn main() {
             SetWindowPos(d, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
             ptr::null_mut()
         } else {
-            shellbags::warmup();
             // where it was last closed, maximized again if it was (#71); a first start gets the default size
             let saved = saved_place();
             let p = saved.map_or_else(|| winrust_common::place::centered(ui::sc(1000), ui::sc(660)), |(_, _, p)| p);
