@@ -204,6 +204,7 @@ fn main() {
             startup::drain_pending_select(win);
             jump_list::refresh(); win
         };
+        let _explorer_compat = desktop::explorer_compat::start_for_desktop(desktop);
         let mut msg = std::mem::zeroed();
         while runtime_guard::next_message(&mut msg) {
             let list = ST.with_borrow(|st| st.list);
